@@ -830,7 +830,7 @@ DeepVariant:
         monoallelic_sites_for_lost_alleles: true
         max_alleles_per_site: 32
     genotyper_config:
-        required_dp: 0
+        required_dp: 1
         revise_genotypes: true
         snv_prior_calibration: 0.6
         indel_prior_calibration: 0.45
@@ -879,7 +879,7 @@ DeepVariantWGS:
         monoallelic_sites_for_lost_alleles: true
         max_alleles_per_site: 32
     genotyper_config:
-        required_dp: 0
+        required_dp: 1
         revise_genotypes: true
         snv_prior_calibration: 0.6
         indel_prior_calibration: 0.45
@@ -928,7 +928,7 @@ DeepVariantWES:
         monoallelic_sites_for_lost_alleles: true
         max_alleles_per_site: 32
     genotyper_config:
-        required_dp: 0
+        required_dp: 1
         revise_genotypes: true
         snv_prior_calibration: 0.375
         indel_prior_calibration: 0.375
