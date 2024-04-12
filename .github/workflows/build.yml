@@ -56,7 +56,7 @@ jobs:
     - name: ghcr.io/dnanexus-rnd/glnexus
       if: ${{ matrix.BUILD_TYPE == 'Release' }}
       run: |
-        dockertag="ghcr.io/dnanexus-rnd/glnexus:$(git describe --tags)"
+        dockertag="ghcr.io/dnanexus/glnexus:$(git describe --tags)"
         docker build -t $dockertag .
         docker run $dockertag glnexus_cli -h 2>&1 | grep 'detected jemalloc'
         docker push $dockertag
