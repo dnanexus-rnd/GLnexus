@@ -12,7 +12,11 @@
 #include <map>
 #include <assert.h>
 #include <tuple>
-#include "ctpl_stl.h"
+#include <ctpl_stl.h>
+
+// https://gcc.gnu.org/onlinedocs/cpp/Stringizing.html
+#define STRINGIFY(x) #x
+#define MACRO_TO_STRING(x) STRINGIFY(x)
 
 using namespace std;
 
@@ -193,7 +197,7 @@ static Status prepare_bcf_header(const vector<pair<string,size_t> >& contigs,
                                  const vector<string>& extra_header_lines,
                                  shared_ptr<bcf_hdr_t>& ans) {
     vector<string> hdr_lines;
-    hdr_lines.push_back("##GLnexusVersion=" + string(GIT_REVISION));
+    hdr_lines.push_back("##GLnexusVersion=" + string(MACRO_TO_STRING(GIT_REVISION)));
     for (const auto& line : extra_header_lines) {
         hdr_lines.push_back(line);
     }
@@ -415,7 +419,24 @@ Status Service::genotype_sites(const genotyper_config& cfg, const string& sample
             abort = true;
         }
         results_retrieved++;
+
+        // show progress bar, updating every 100 sites or on the last site
+        if ((i + 1) % 100 == 0 || (i + 1) == sites.size()) {
+            const int BAR_WIDTH = 50;
+            float progress = (float)(i + 1) / sites.size();
+            int bar_position = BAR_WIDTH * progress;
+
+            std::cerr << "[";
+            for (int j = 0; j < BAR_WIDTH; ++j) {
+                if (j < bar_position) std::cerr << "=";
+                else if (j == bar_position) std::cerr << ">";
+                else std::cerr << " ";
+            }
+            std::cerr << "] " << int(progress * 100.0) << " % (" << (i+1) << "/" << sites.size() << ")\r";
+            std::cerr.flush();
+        }
     }
+    std::cerr << std::endl;
     if (s.bad()) {
         return s;
     }
